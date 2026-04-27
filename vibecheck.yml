@@ -1,0 +1,36 @@
+name: VibeCheck — AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  vibecheck:
+    name: VibeCheck Review
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install VibeCheck
+        run: pip install git+https://github.com/cdelhierro5/vibecheck.git
+
+      - name: Run VibeCheck
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          vibecheck pr ${{ github.event.pull_request.html_url }} \
+            --token $GITHUB_TOKEN
+        # Exit code 1 if critical issues found (blocks merge via required check)
+        # Remove the next line if you want VibeCheck to comment but not block:
+        # continue-on-error: true
