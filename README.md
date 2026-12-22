@@ -4,7 +4,7 @@
 
 VibeCheck reviews Pull Requests specifically looking for the problems that AI-generated (vibe-coded) code introduces: hallucinated APIs, fake test suites, insecure shortcuts, and logically broken patterns that look plausible but fail at runtime.
 
-[![Tests](https://img.shields.io/badge/tests-42%20passed-brightgreen)](#running-tests)
+[![CI](https://github.com/cdelhierro5/vibecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/cdelhierro5/vibecheck/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)]()
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)]()
 [![License](https://img.shields.io/badge/license-MIT-green)]()
